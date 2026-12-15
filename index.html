@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coo Pottery</title>
+<meta name="claude:search" content="Site da Coo Pottery, que vende cookies em quatro sabores: red velvet, baunilha, matcha e chocolate. A pessoa escolhe as quantidades, vê o total com combos e envia o pedido pelo WhatsApp. Tem galeria de fotos, informações de retirada e entrega, perguntas frequentes e contato. Visual claro em tons de creme e chocolate, página única de pequeno negócio.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cookies Coo Pottery em quatro sabores: red velvet, baunilha, matcha e chocolate. R$ 12 cada. Faça o pedido pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: página única de pequeno negócio, no estilo de site de consultório: cabeçalho fixo, início com duas ações, seções curtas em faixas alternadas, galeria, perguntas frequentes e contato. Marca em creme e chocolate, com título em serifa como o adesivo. */
+:root{
+  --bg:#F6F0E7; --band:#EDE3D5; --soft:#E6D9C7; --surface:#FFFCF8; --ink:#33231A; --ink2:#6A5649; --line:#DDD0BF;
+  --accent:#33231A; --on-accent:#F6F0E7; --sand:#EBCB9A; --on-sand:#33231A; --berry:#A82334; --matcha:#6F8F2E; --wa:#138A44; --on-wa:#FFFFFF;
+  --display:'Cormorant Garamond',Georgia,'Times New Roman',serif; --body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1C1612; --band:#251D18; --soft:#33271F; --surface:#2B221C; --ink:#F5EBDD; --ink2:#CDB9A6; --line:#43362D;
+  --accent:#F0CF9A; --on-accent:#2A1D14; --wa:#2BD46C; --on-wa:#06311A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1C1612; --band:#251D18; --soft:#33271F; --surface:#2B221C; --ink:#F5EBDD; --ink2:#CDB9A6; --line:#43362D;
+  --accent:#F0CF9A; --on-accent:#2A1D14; --wa:#2BD46C; --on-wa:#06311A; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;padding-block:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+p{margin:0}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.in{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{scroll-margin-top:84px;padding-block:64px}
+.band{background:var(--band)}
+.sh{display:grid;gap:10px;margin-bottom:28px;max-width:44em}
+.sh h2{font-size:clamp(34px,5vw,52px)}
+.sh p{color:var(--ink2);font-size:18px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;font-size:17px;text-decoration:none;cursor:pointer;transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:var(--on-wa)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:16px}
+.ic{width:20px;height:20px;flex:none}
+
+/* cabeçalho */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1.5px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:28px;line-height:1}
+.logo img{width:48px;height:48px;border-radius:50%;display:block}
+.logo small{display:block;font-family:var(--body);font-weight:500;font-size:13px;color:var(--ink2);margin-top:3px}
+.nav{display:flex;align-items:center;gap:6px 22px;font-weight:700;font-size:16px}
+.nav a:not(.btn){text-decoration:none;padding:6px 2px}
+.nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.mbtn{display:none;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;font-weight:700;cursor:pointer}
+
+/* início */
+.hero{padding-block:0}
+.hero .in{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center;padding-block:52px 60px}
+.hero h1{font-size:clamp(46px,7.4vw,92px);line-height:.98;letter-spacing:-.01em}
+.mark{background:var(--sand);color:var(--on-sand);padding:0 .12em;border-radius:.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero .lead{font-size:clamp(18px,2.2vw,21px);color:var(--ink2);margin-top:22px;max-width:28em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{list-style:none;padding:0;margin:30px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:700;font-size:15px;color:var(--ink2)}
+.facts li{display:flex;gap:8px;align-items:center}
+.facts li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--sand);border:2px solid var(--ink)}
+.shot{margin:0;border-radius:32px;overflow:hidden;background:var(--soft);min-width:0}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.hero .shot{aspect-ratio:4/3}
+
+/* sabores */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card .shot{border-radius:0;aspect-ratio:1}
+.cb{display:grid;gap:6px;padding:18px 16px 20px;flex:1;align-content:start}
+.cb h3{font-size:30px;display:flex;align-items:center;gap:10px}
+.cb h3 i{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none;border:2px solid var(--ink)}
+.cb p{color:var(--ink2);font-size:16px}
+.cf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px;margin-top:10px}
+.price{font-family:var(--display);font-weight:700;font-size:24px;white-space:nowrap}
+.step{display:inline-flex;align-items:center;gap:4px;margin-left:auto}
+.step button{width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:transparent;font-size:24px;line-height:1;font-weight:700;cursor:pointer;display:grid;place-items:center}
+.step button:hover{background:var(--sand);color:var(--on-sand);border-color:var(--sand)}
+.step output{min-width:1.6ch;text-align:center;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+.card.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+
+/* preços */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.two .shot{aspect-ratio:1;max-width:520px}
+.tab{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.tab li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:14px 20px;font-weight:700;font-size:18px}
+.tab li b{font-family:var(--display);font-size:30px;font-variant-numeric:tabular-nums}
+.tab li small{display:block;font-size:14px;font-weight:500;color:var(--ink2)}
+.note{color:var(--ink2);font-size:15px;margin-top:10px}
+
+/* pedido */
+.order{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:start}
+.panel{background:var(--surface);border:1.5px solid var(--line);border-radius:26px;padding:24px;min-width:0}
+.panel h3{font-size:32px;margin-bottom:14px}
+.sum{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sum li{display:flex;justify-content:space-between;gap:12px;border-bottom:1.5px dashed var(--line);padding-bottom:8px;font-weight:700}
+.sum li span:last-child{font-variant-numeric:tabular-nums}
+.empty{color:var(--ink2)}
+.total{margin-top:14px;display:grid;gap:2px}
+.total b{font-family:var(--display);font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
+.total span{color:var(--ink2);font-size:15px;font-weight:600}
+.fld{display:grid;gap:6px;margin-bottom:16px}
+.fld>label,.fld>span{font-weight:700;font-size:15px}
+.fld input[type=text],.fld input[type=date],.fld textarea{width:100%;min-height:50px;border-radius:16px;border:2px solid var(--line);background:var(--bg);padding:10px 14px;font-size:17px}
+.fld textarea{min-height:90px;resize:vertical}
+.fld input:focus,.fld textarea:focus{border-color:var(--accent);outline:none}
+.seg{display:flex;flex-wrap:wrap;gap:10px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{border:2px solid var(--line);border-radius:999px;padding:9px 20px;font-weight:700;cursor:pointer;background:var(--bg)}
+.seg input:checked+label{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.seg input:focus-visible+label{outline:3px solid var(--accent);outline-offset:3px}
+
+/* galeria */
+.gal{column-count:2;column-gap:14px}
+.gal button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;border-radius:20px;overflow:hidden;break-inside:avoid;cursor:zoom-in;background:var(--soft)}
+.gal img{display:block;width:100%;height:auto}
+.lb{position:fixed;inset:0;z-index:70;background:rgba(20,12,8,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lb img{max-width:100%;max-height:calc(100% - 110px);object-fit:contain;border-radius:14px;display:block}
+.lb p{color:#F5EBDD;text-align:center;font-weight:600;max-width:36em}
+.lb .row{display:flex;gap:10px}
+.lb button{min-height:46px;padding:0 20px;border-radius:999px;border:2px solid #F5EBDD;background:transparent;color:#F5EBDD;font-weight:700;cursor:pointer}
+
+/* passos e blocos */
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;counter-reset:s}
+.steps li{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:22px 22px 24px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sand);color:var(--on-sand);font-family:var(--display);font-weight:700;font-size:26px;margin-bottom:12px}
+.steps h3{font-size:28px;margin-bottom:6px}
+.steps p{color:var(--ink2);font-size:16px}
+.mid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.mid .panel p{color:var(--ink2)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.duo .shot{aspect-ratio:4/5}
+
+/* faq */
+.faq{display:grid;gap:12px;max-width:820px}
+details{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:0 22px}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:18px 28px 18px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:28px;font-weight:500}
+details[open] summary::after{content:"−"}
+details p{color:var(--ink2);padding-bottom:20px}
+
+/* contato */
+.contact{background:var(--accent);color:var(--on-accent);border-radius:36px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.contact h2{font-size:clamp(38px,5.4vw,60px)}
+.contact p{margin-top:12px;font-size:18px;max-width:28em}
+.contact .btn.wa{border-color:var(--on-accent)}
+.ct{display:grid;gap:14px;font-weight:700}
+.ct .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ct a{text-underline-offset:4px}
+.cp{min-height:40px;padding:0 16px;border-radius:999px;border:2px solid currentColor;background:transparent;font-weight:700;cursor:pointer}
+footer{padding-block:34px 40px;color:var(--ink2);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+.bar{display:none}
+
+@media (min-width:700px){.gal{column-count:3}}
+@media (min-width:1000px){.gal{column-count:4}}
+@media (max-width:860px){
+  section{scroll-margin-top:80px;padding-block:48px}
+  .hero .in,.two,.order,.contact{grid-template-columns:1fr}
+  .hero .in{gap:30px;padding-block:32px 40px}
+  .mbtn{display:inline-flex;align-items:center}
+  .nav{display:none}
+  .nav.open{display:flex;flex-direction:column;align-items:stretch;gap:4px;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1.5px solid var(--line);
+    padding:14px max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px))}
+  .nav a:not(.btn){padding:10px 2px;font-size:18px}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--bg);border-top:1.5px solid var(--line);
+    padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+  .bar .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="in hd">
+    <a class="logo" href="#top" aria-label="Coo Pottery, início"><img src="img/logo.png" width="48" height="48" alt=""><span>Coo Pottery<small>by Bia</small></span></a>
+    <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#sabores">Sabores</a>
+      <a href="#galeria">Fotos</a>
+      <a href="#como">Como pedir</a>
+      <a href="#entrega">Entrega</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a class="btn wa sm" data-wa href="https://wa.me/5511976674504?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20de%20cookies."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Pedir no WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="in">
+    <div>
+      <h1>Cookies em 4 sabores, <span class="mark">direto no WhatsApp</span>.</h1>
+      <p class="lead">Red velvet, baunilha, matcha e chocolate. Escolha aqui as quantidades e envie o pedido pelo WhatsApp.</p>
+      <div class="cta">
+        <a class="btn pri" href="#sabores">Escolher sabores</a>
+        <a class="btn wa" data-wa href="https://wa.me/5511976674504?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20de%20cookies."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Conversar no WhatsApp</a>
+      </div>
+      <ul class="facts"><li>R$ 12 cada</li><li>Embalado individualmente</li><li>Pedido pelo WhatsApp</li></ul>
+    </div>
+    <figure class="shot"><img src="img/hero.jpg" width="1100" height="705" alt="Dois cookies embalados, de chocolate e red velvet, ao lado de uma xícara de café" fetchpriority="high"></figure>
+  </div>
+</section>
+
+<section id="sabores" class="band">
+  <div class="in">
+    <div class="sh"><h2>Os sabores</h2><p>Use o + para escolher quantos de cada sabor você quer. O seu pedido vai se montando logo abaixo.</p></div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section id="precos">
+  <div class="in two">
+    <figure class="shot"><img src="img/cardapio.jpg" width="832" height="832" alt="Arte com os quatro cookies: red velvet, baunilha, matcha e chocolate, e os preços" loading="lazy"></figure>
+    <div>
+      <div class="sh" style="margin-bottom:18px"><h2>Quanto custa</h2><p>Quanto mais cookies, menos você paga por cada um.</p></div>
+      <ul class="tab" id="tab"></ul>
+      <p class="note">O total do seu pedido já considera os combos. A confirmação final é feita no WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pedido" class="band">
+  <div class="in">
+    <div class="sh"><h2>Monte o seu pedido</h2><p>Confira os sabores, preencha os dados e envie. A conversa abre no WhatsApp com tudo pronto, e a gente confirma por lá.</p></div>
+    <div class="order">
+      <div class="panel" aria-live="polite">
+        <h3>Seu pedido</h3>
+        <div id="sum"></div>
+      </div>
+      <form class="panel" id="form" autocomplete="off">
+        <h3>Seus dados</h3>
+        <div class="fld"><label for="nome">Seu nome</label><input id="nome" type="text" placeholder="Como podemos te chamar?"></div>
+        <div class="fld"><span id="lf">Como prefere receber?</span>
+          <div class="seg" role="radiogroup" aria-labelledby="lf">
+            <input type="radio" name="forma" id="f1" value="Retirada" checked><label for="f1">Retirada</label>
+            <input type="radio" name="forma" id="f2" value="Entrega"><label for="f2">Entrega</label>
+          </div>
+        </div>
+        <div class="fld" id="bairro-box" hidden><label for="bairro">Seu bairro</label><input id="bairro" type="text" placeholder="Para confirmarmos a entrega"></div>
+        <div class="fld"><label for="data">Para qual dia?</label><input id="data" type="date"></div>
+        <div class="fld"><label for="obs">Observações</label><textarea id="obs" placeholder="Alergias, presente, horário preferido..."></textarea></div>
+        <a class="btn wa" id="send" href="#" target="_blank" rel="noopener" style="width:100%"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Enviar pedido pelo WhatsApp</a>
+        <p class="note">Nada é cobrado agora. O pedido só vale depois da nossa confirmação no WhatsApp.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="in">
+    <div class="sh"><h2>Direto do nosso Instagram</h2><p>Toque em uma foto para ver maior.</p></div>
+    <div class="gal" id="gal"></div>
+    <div class="cta"><a class="btn" href="https://www.instagram.com/coo.pottery/" target="_blank" rel="noopener">Ver mais no @coo.pottery</a></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in two">
+    <div>
+      <div class="sh" style="margin-bottom:16px"><h2>Para presentear</h2></div>
+      <p style="margin-bottom:14px">Cada cookie vai embalado individualmente e com o adesivo da Coo Pottery, pronto para comer na hora ou para dar de presente.</p>
+      <p>Quer montar um presente? Conte no WhatsApp a ocasião e a quantidade, e pergunte sobre as caixinhas.</p>
+      <div class="cta"><a class="btn wa" data-wa href="https://wa.me/5511976674504?text=Ol%C3%A1!%20Quero%20um%20presente%20com%20cookies."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Perguntar sobre presentes</a></div>
+    </div>
+    <div class="duo">
+      <figure class="shot"><img src="img/caixa-velas.jpg" width="832" height="992" alt="Caixinha de papel kraft aberta com um pacote de cookies, espigas de trigo e velas" loading="lazy"></figure>
+      <figure class="shot"><img src="img/caixa-natal.jpg" width="848" height="1072" alt="Caixa com cookies red velvet e matcha embalados, entre enfeites de Natal" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="in">
+    <div class="sh"><h2>Como pedir</h2><p>É rápido e todo pelo celular.</p></div>
+    <ol class="steps">
+      <li><h3>Escolha os sabores</h3><p>Marque as quantidades no cardápio e preencha seus dados.</p></li>
+      <li><h3>Envie pelo WhatsApp</h3><p>O botão abre a conversa com o seu pedido escrito. Só falta apertar enviar.</p></li>
+      <li><h3>Combine e receba</h3><p>Confirmamos a data, o pagamento e a retirada ou entrega pela própria conversa.</p></li>
+    </ol>
+    <div class="cta"><a class="btn pri" href="#pedido">Montar meu pedido</a></div>
+  </div>
+</section>
+
+<section id="entrega" class="band">
+  <div class="in">
+    <div class="sh"><h2>Retirada e entrega</h2><p>Você escolhe o que fica melhor para o seu dia.</p></div>
+    <div class="mid">
+      <div class="panel"><h3>Retirada</h3><p>Você busca o pedido na data combinada. Passamos o endereço e o horário pelo WhatsApp quando o pedido for confirmado.</p></div>
+      <div class="panel"><h3>Entrega</h3><p>Informe o seu bairro no pedido e confirmamos pelo WhatsApp se conseguimos entregar, junto com a taxa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas">
+  <div class="in">
+    <div class="sh"><h2>Dúvidas frequentes</h2></div>
+    <div class="faq">
+      <details><summary>Com quanto tempo de antecedência devo pedir?</summary><p>Quanto antes, melhor. Informe o dia desejado no pedido e confirmamos pelo WhatsApp se conseguimos atender.</p></details>
+      <details><summary>Quanto custa cada cookie?</summary><p>Cada cookie custa R$ 12,00. Em combos, 2 cookies saem por R$ 22,00 e 4 cookies por R$ 40,00.</p></details>
+      <details><summary>Como faço o pagamento?</summary><p>Combinamos a forma de pagamento na conversa, depois de confirmar o seu pedido.</p></details>
+      <details><summary>Vocês entregam?</summary><p>Informe o seu bairro no pedido e confirmamos pelo WhatsApp se conseguimos entregar. Também dá para combinar a retirada.</p></details>
+      <details><summary>Como guardar os cookies?</summary><p>Em lugar fresco e seco, na embalagem fechada. Para aproveitar melhor, coma nos primeiros dias.</p></details>
+      <details><summary>Tem informação sobre alergias?</summary><p>Os cookies podem conter glúten, leite, ovos e traços de oleaginosas. Se você ou quem vai comer tem alguma alergia, avise no pedido.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contato" style="padding-top:0">
+  <div class="in">
+    <div class="contact">
+      <div>
+        <h2>Bateu a vontade de um cookie?</h2>
+        <p>Chame no WhatsApp, conte o que você quer e a gente cuida do resto.</p>
+        <div class="cta"><a class="btn wa" data-wa href="https://wa.me/5511976674504?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20de%20cookies."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Pedir no WhatsApp</a></div>
+      </div>
+      <div class="ct">
+        <div class="row"><span>WhatsApp: <span id="tel">(11) 97667-4504</span></span><button class="cp" id="cp" type="button">Copiar número</button></div>
+        <div>Instagram: <a href="https://www.instagram.com/coo.pottery/" target="_blank" rel="noopener">@coo.pottery</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in"><span>Coo Pottery by Bia · Cookies</span><span>© <span id="ano"></span> Coo Pottery. Todos os direitos reservados.</span></div>
+</footer>
+
+<div class="bar"><a class="btn wa" id="bar-a" data-wa href="https://wa.me/5511976674504?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20de%20cookies.">Pedir no WhatsApp</a></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+  <div class="row"><button type="button" id="lb-prev">← Anterior</button><button type="button" id="lb-next">Próxima →</button><button type="button" id="lb-x">Fechar</button></div>
+</div>
+
+<script>
+/* ---------- CONFIGURAÇÃO: edite aqui ---------- */
+const WHATS='5511976674504';
+const TEL='(11) 97667-4504';
+const PRECO=12;
+/* combos: [quantidade, preço total]. Deixe [] para vender só por unidade. */
+const COMBOS=[[2,22],[4,40]];
+const SABORES=[
+ {id:'red-velvet',nome:'Red Velvet',desc:'Massa red velvet com gotas de chocolate branco.',foto:'img/red-velvet.jpg',w:1100,h:1093,cor:'#A82334',alt:'Cookie red velvet com gotas de chocolate branco'},
+ {id:'baunilha',nome:'Baunilha',desc:'Massa de baunilha com gotas de chocolate.',foto:'img/baunilha.jpg',w:848,h:880,cor:'#D9B777',alt:'Cookie de baunilha com gotas de chocolate branco'},
+ {id:'matcha',nome:'Matcha',desc:'Massa de matcha com gotas de chocolate branco.',foto:'img/matcha.jpg',w:832,h:880,cor:'#6F8F2E',alt:'Cookie de matcha com gotas de chocolate branco'},
+ {id:'chocolate',nome:'Chocolate',desc:'Massa de chocolate com gotas de chocolate.',foto:'img/chocolate.jpg',w:1005,h:1100,cor:'#4A2A1A',alt:'Cookie de chocolate embalado com o adesivo da Coo Pottery'}
+];
+const GALERIA=[
+ ['pacotes',825,1100,'Cookies embalados individualmente com o adesivo da Coo Pottery'],
+ ['natal-cappuccino',834,1100,'Cookie red velvet e cappuccino para o Papai Noel'],
+ ['caixa-kraft',960,704,'Cookie sobre uma caixinha de papel kraft com o adesivo da Coo Pottery'],
+ ['matcha-pacote',828,1100,'Cookie de matcha com gotas de chocolate branco, embalado'],
+ ['assadeira',832,1088,'Assadeira com cookies red velvet e baunilha'],
+ ['dois-pacotes',1039,1047,'Pacote com tiras de cookie de matcha e red velvet'],
+ ['chocolate-mesa',834,1100,'Cookies de chocolate assados'],
+ ['trio',828,1100,'Três pacotes de cookie: chocolate, red velvet e matcha'],
+ ['frase',832,832,'Cookie de baunilha partido ao meio'],
+ ['pacotes-fila',825,1100,'Pacotes de cookie de matcha e baunilha'],
+ ['caixa-velas',832,992,'Caixinha com cookies, espigas de trigo e velas'],
+ ['caixa-natal',848,1072,'Caixa de presente de Natal com cookies red velvet e matcha']
+];
+/* ---------------------------------------------- */
+
+const $=id=>document.getElementById(id);
+const qty={};SABORES.forEach(s=>qty[s.id]=0);
+const money=v=>'R$ '+v.toFixed(2).replace('.',',');
+function custo(n){
+ const dp=[0];
+ for(let i=1;i<=n;i++){let b=dp[i-1]+PRECO;COMBOS.forEach(([q,p])=>{if(i>=q)b=Math.min(b,dp[i-q]+p)});dp.push(b)}
+ return dp[n];
+}
+$('ano').textContent=new Date().getFullYear();
+
+/* tabela de preços */
+$('tab').innerHTML='<li><span>1 cookie</span><b>'+money(PRECO)+'</b></li>'+
+ COMBOS.slice().sort((a,b)=>a[0]-b[0]).map(([q,p])=>'<li><span>'+q+' cookies<small>'+money(p/q)+' cada</small></span><b>'+money(p)+'</b></li>').join('');
+
+/* cardápio */
+$('cards').innerHTML=SABORES.map(s=>
+ '<article class="card" id="c-'+s.id+'"><figure class="shot"><img src="'+s.foto+'" width="'+s.w+'" height="'+s.h+'" alt="'+s.alt+'" loading="lazy"></figure>'+
+ '<div class="cb"><h3><i style="--c:'+s.cor+'"></i>'+s.nome+'</h3><p>'+s.desc+'</p><div class="cf"><span class="price">'+money(PRECO)+'</span>'+
+ '<div class="step" role="group" aria-label="Quantidade de '+s.nome+'"><button type="button" data-id="'+s.id+'" data-d="-1" aria-label="Tirar um '+s.nome+'">−</button>'+
+ '<output id="q-'+s.id+'" aria-live="polite">0</output><button type="button" data-id="'+s.id+'" data-d="1" aria-label="Adicionar um '+s.nome+'">+</button></div></div></div></article>'
+).join('');
+$('cards').addEventListener('click',ev=>{
+ const b=ev.target.closest('button[data-id]');if(!b)return;
+ const id=b.dataset.id;qty[id]=Math.max(0,Math.min(99,qty[id]+(+b.dataset.d)));update();
+});
+
+/* pedido */
+function dataBR(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);return m?m[3]+'/'+m[2]+'/'+m[1]:''}
+function totalN(){return SABORES.reduce((a,s)=>a+qty[s.id],0)}
+function mensagem(){
+ const itens=SABORES.filter(s=>qty[s.id]>0),n=totalN();
+ let t='Olá! Quero fazer um pedido de cookies.\n';
+ if(itens.length){t+='\n*Pedido*\n'+itens.map(s=>'- '+qty[s.id]+'x '+s.nome).join('\n')+'\nTotal: '+n+(n===1?' cookie':' cookies')+' ('+money(custo(n))+')\n'}
+ const forma=document.querySelector('input[name=forma]:checked').value,nome=$('nome').value.trim(),bairro=$('bairro').value.trim(),d=dataBR($('data').value),obs=$('obs').value.trim();
+ t+='\n';
+ if(nome)t+='Nome: '+nome+'\n';
+ t+='Forma: '+forma+'\n';
+ if(forma==='Entrega'&&bairro)t+='Bairro: '+bairro+'\n';
+ if(d)t+='Para o dia: '+d+'\n';
+ if(obs)t+='Observações: '+obs+'\n';
+ return t.trim();
+}
+function update(){
+ const n=totalN();
+ SABORES.forEach(s=>{$('q-'+s.id).textContent=qty[s.id];$('c-'+s.id).classList.toggle('on',qty[s.id]>0)});
+ const itens=SABORES.filter(s=>qty[s.id]>0);
+ if(itens.length){
+  const c=custo(n),cheio=n*PRECO,eco=cheio-c;
+  $('sum').innerHTML='<ul class="sum">'+itens.map(s=>'<li><span>'+s.nome+'</span><span>'+qty[s.id]+'x</span></li>').join('')+'</ul>'+
+   '<div class="total"><b>'+money(c)+'</b><span>'+n+' '+(n===1?'cookie':'cookies')+(eco>0?' · você economiza '+money(eco)+' com os combos':'')+'</span></div>';
+ }else{
+  $('sum').innerHTML='<p class="empty">Você ainda não escolheu nenhum sabor. Use o + no cardápio.</p><div class="cta"><a class="btn" href="#sabores">Ver sabores</a></div>';
+ }
+ $('send').href='https://wa.me/'+WHATS+'?text='+encodeURIComponent(mensagem());
+ const bar=$('bar-a');
+ if(n>0){bar.className='btn pri';bar.removeAttribute('data-wa');bar.href='#pedido';bar.textContent='Finalizar pedido ('+n+') · '+money(custo(n))}
+ else{bar.className='btn wa';bar.setAttribute('data-wa','');bar.href='https://wa.me/'+WHATS+'?text='+encodeURIComponent('Olá! Quero fazer um pedido de cookies.');bar.textContent='Pedir no WhatsApp'}
+}
+$('form').addEventListener('input',update);
+$('form').addEventListener('submit',ev=>ev.preventDefault());
+document.querySelectorAll('input[name=forma]').forEach(r=>r.addEventListener('change',()=>{$('bairro-box').hidden=document.querySelector('input[name=forma]:checked').value!=='Entrega';update()}));
+(function(){const d=new Date(),p=n=>String(n).padStart(2,'0');$('data').min=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())})();
+update();
+
+/* galeria e ampliação */
+$('gal').innerHTML=GALERIA.map(([f,w,h,a],i)=>'<button type="button" data-i="'+i+'" aria-label="Ampliar: '+a+'"><img src="img/'+f+'.jpg" width="'+w+'" height="'+h+'" alt="'+a+'" loading="lazy"></button>').join('');
+let li=0,lbFrom=null;
+function lb(i,from){
+ li=(i+GALERIA.length)%GALERIA.length;if(from)lbFrom=from;
+ const g=GALERIA[li];$('lb-img').src='img/'+g[0]+'.jpg';$('lb-img').alt=g[3];$('lb-cap').textContent=g[3];
+ $('lb').hidden=false;document.body.style.overflow='hidden';$('lb-x').focus({preventScroll:true});
+}
+function lbClose(){$('lb').hidden=true;document.body.style.overflow='';if(lbFrom)lbFrom.focus({preventScroll:true})}
+$('gal').addEventListener('click',ev=>{const b=ev.target.closest('button[data-i]');if(b)lb(+b.dataset.i,b)});
+$('lb-x').addEventListener('click',lbClose);
+$('lb-prev').addEventListener('click',()=>lb(li-1));
+$('lb-next').addEventListener('click',()=>lb(li+1));
+$('lb').addEventListener('click',ev=>{if(ev.target===$('lb'))lbClose()});
+document.addEventListener('keydown',ev=>{
+ if($('lb').hidden)return;
+ if(ev.key==='Escape')lbClose();
+ if(ev.key==='ArrowLeft')lb(li-1);
+ if(ev.key==='ArrowRight')lb(li+1);
+});
+
+/* menu do celular */
+$('mbtn').addEventListener('click',()=>{const o=$('nav').classList.toggle('open');$('mbtn').setAttribute('aria-expanded',o)});
+$('nav').addEventListener('click',ev=>{if(ev.target.closest('a')){$('nav').classList.remove('open');$('mbtn').setAttribute('aria-expanded','false')}});
+
+/* copiar número */
+$('cp').addEventListener('click',()=>{
+ const done=()=>{$('cp').textContent='Copiado';setTimeout(()=>$('cp').textContent='Copiar número',1800)};
+ const fallback=()=>{const r=document.createRange();r.selectNodeContents($('tel'));const s=getSelection();s.removeAllRanges();s.addRange(r)};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(TEL).then(done,fallback);else fallback();
+});
+</script>
+
+</body>
+</html>
